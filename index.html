@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <title>Homework #5: Custom Visualization Design - CSE 578 - Fall 2025</title>
+</head>
+<body>
+    <div id="container">
+        <h1>Homework #5: Custom Visualization Design</h1>
+        <div class="header">
+            <img id="diamond-pickaxe" src="./images/Enchanted_Diamond_Pickaxe.gif" width="45px">
+            <h1>Minecraft Mob Analysis</h1>
+            <img src="./images/Enchanted_Diamond_Sword.gif" width="40px">
+        </div>
+        <h3>Nicholas Nabours - nnabours@asu.edu</h3>
+        <p class="subtitle">Bubble size represents health • Border color shows behavior type • Hearts display total health & max damage</p>
+        
+        <div class="description">
+            <h3>Design Description</h3>
+            <p>
+                <strong>Marks:</strong> Circular glyphs sized by health values, packed using D3's circle packing algorithm. Each glyph 
+                contains a Minecraft mob sprite on a concrete texture background.
+            </p>
+            
+            <p><strong>Channels:</strong></p>
+            <ul>
+                <li><strong>Size</strong> encodes health points (larger circles = more health)</li>
+                <li><strong>Radial gradient color</strong> encodes behavior type (green = Peaceful, red = Hostile, yellow = Conditional), fading from transparent center to colored edge</li>
+                <li><strong>Heart icons</strong> below "HP:" label encode exact health values (full/half hearts)</li>
+                <li><strong>Shaking heart icons</strong> below "Max Damage:" label encode attack damage</li>
+            </ul>
+            
+            <p><strong>Interactions:</strong></p>
+            <ul>
+                <li><strong>Zoom</strong> via scroll wheel to examine individual mobs</li>
+                <li><strong>Pan</strong> via click-and-drag to navigate the packed layout</li>
+                <li><strong>Hover</strong> reveals tooltip with mob name, health, damage, behavior type, and spawn behavior</li>
+                <li><strong>Sequential animation</strong> of hearts loading with staggered delays creates visual interest</li>
+            </ul>
+            
+            <h3>Custom Visualization Category: Modded</h3>
+            <p>
+                This visualization is <strong>modded</strong> because it takes the well-established D3 circle packing layout and 
+                adds custom graphical elements specific to Minecraft. It replaces standard circles with themed glyphs (mob sprites 
+                on concrete backgrounds), adds game-specific visual encodings (Minecraft heart icons for health/damage), 
+                incorporates radial gradients for behavior type instead of solid fills, and includes animated heart loading 
+                sequences. The core visualization technique (circle packing) is standard, but it's been customized with 
+                domain-specific styling and functionality that wouldn't be available in an off-the-shelf tool like Tableau.
+            </p>
+        </div>
+
+        <div id="chart">
+        </div>
+    </div>
+</body>
+    <script type="module" src="index.js"></script>
+</html>
